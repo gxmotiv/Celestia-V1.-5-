@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ── Slim amber scrollbar for long scrollable lists (.astro-scroll) ─────── */
+.astro-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 191, 36, 0.35) transparent;
+}
+.astro-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.astro-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.astro-scroll::-webkit-scrollbar-thumb {
+  background: rgba(251, 191, 36, 0.35);
+  border-radius: 8px;
+}
+.astro-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 191, 36, 0.55);
+}
+
+/* ── Print / PDF export ───────────────────────────────────────────────────────
+   Two printing modes:
+   1. body.report-open — the Report dialog is on screen: print ONLY the report
+      document (.print-report) on clean white paper, multi-page safe.
+   2. no report open — the older light-ink page print (chart wheel page).      */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  /* Mode 1 — report document only */
+  body.report-open * { visibility: hidden !important; }
+  body.report-open .print-report,
+  body.report-open .print-report * { visibility: visible !important; }
+  body.report-open .print-shell {
+    position: static !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: none !important;
+  }
+  body.report-open .print-report {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+  body.report-open .print-report * { color: #0a0a0a !important; }
+  body.report-open .print-report th,
+  body.report-open .print-report td { border-color: #d4d4d8 !important; }
+  body.report-open .print-report svg text { fill: #18181b !important; }
+  body.report-open .print-report svg circle,
+  body.report-open .print-report svg line,
+  body.report-open .print-report svg path { stroke: #52525b !important; }
+
+  /* Mode 2 — light-ink page print. Scoped to body:not(.report-open): the
+     report dialog carries its own <header>/<footer> and inline-background
+     bars, which these blanket rules would otherwise strip from the paper. */
+  body:not(.report-open) header,
+  body:not(.report-open) footer,
+  body:not(.report-open) nav,
+  body:not(.report-open) button { display: none !important; }
+  body:not(.report-open) div,
+  body:not(.report-open) span,
+  body:not(.report-open) p,
+  body:not(.report-open) td,
+  body:not(.report-open) th,
+  body:not(.report-open) li {
+    color: #18181b !important;
+    border-color: #d4d4d8 !important;
+  }
+  body:not(.report-open) svg text { fill: #18181b !important; }
+  body:not(.report-open) svg circle,
+  body:not(.report-open) svg line,
+  body:not(.report-open) svg path {
+    stroke: #52525b !important;
+  }
+  body:not(.report-open) .bg-\[\#0b0b12\],
+  body:not(.report-open) [style*="background"] {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  body:not(.report-open) .rounded-xl,
+  body:not(.report-open) .rounded-lg,
+  body:not(.report-open) .rounded-md {
+    background: #fafafa !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+  main { padding: 0 !important; max-width: 100% !important; }
+
+  /* Shared */
+  .print-no-print { display: none !important; }
+  .print-avoid-break { break-inside: avoid; }
+  .print-page-break { break-before: page; }
+
+  /* Dossier paper polish — professional multi-page tables: repeat each table's
+     header row on every page, never slice a row across a page boundary, keep a
+     chapter heading attached to its first content, avoid stray single lines at
+     page tops/bottoms, and preserve the dossier's ink colors when the user
+     enables background graphics. */
+  body.report-open .print-report thead { display: table-header-group; }
+  body.report-open .print-report tr { break-inside: avoid; }
+  body.report-open .print-report h2 { break-after: avoid; }
+  body.report-open .print-report p,
+  body.report-open .print-report li { orphans: 3; widows: 3; }
+  body.report-open .print-report {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Preset paper + margins: uniform pagination and faster spooling (no
+     browser-default margin negotiation). Letter matches the dossier's design. */
+  @page { size: letter; margin: 12mm 11mm; }
+}
